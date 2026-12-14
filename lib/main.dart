@@ -35,30 +35,30 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
 
-List<foodMenu> menu = [
-  foodMenu("กะเพราไก่", "50บาท"),
-  foodMenu("กะเพราเป็ด", "150บาท"),
-  foodMenu("กะเพราไก่กรอบ", "350บาท"),
-  foodMenu("กะเพราหมูสับ", "450บาท"),
-  foodMenu("กะเพราเนื้อริบอาย", "550บาท"),
-  foodMenu("ข้าวผัดหมู", "60บาท"),
-  foodMenu("ข้าวผัดกุ้ง", "80บาท"),
-  foodMenu("ผัดซีอิ๊ว", "55บาท"),
-  foodMenu("ราดหน้าหมู", "65บาท"),
-  foodMenu("ข้าวไข่เจียว", "40บาท"),
-  foodMenu("ต้มยำกุ้ง", "120บาท"),
-  foodMenu("ส้มตำไทย", "50บาท"),
-  foodMenu("ผัดไทยกุ้งสด", "90บาท"),
-  foodMenu("ข้าวมันไก่", "60บาท"),
-  foodMenu("แกงเขียวหวานไก่", "100บาท"),
-  foodMenu("พิซซ่าฮาวายเอี้ยน", "250บาท"),
-  foodMenu("สปาเกตตีคาโบนาร่า", "180บาท"),
-  foodMenu("แฮมเบอร์เกอร์", "120บาท"),
-  foodMenu("ซูชิแซลมอน", "150บาท"),
-  foodMenu("ราเมงญี่ปุ่น", "160บาท"),
-  foodMenu("ไก่ทอดเกาหลี", "130บาท"),
-  foodMenu("สเต๊กเนื้อ", "290บาท"),
-];
+  List<foodMenu> menu = [
+    foodMenu("กะเพราไก่", "50บาท"),
+    foodMenu("กะเพราเป็ด", "150บาท"),
+    foodMenu("กะเพราไก่กรอบ", "350บาท"),
+    foodMenu("กะเพราหมูสับ", "450บาท"),
+    foodMenu("กะเพราเนื้อริบอาย", "550บาท"),
+    foodMenu("ข้าวผัดหมู", "60บาท"),
+    foodMenu("ข้าวผัดกุ้ง", "80บาท"),
+    foodMenu("ผัดซีอิ๊ว", "55บาท"),
+    foodMenu("ราดหน้าหมู", "65บาท"),
+    foodMenu("ข้าวไข่เจียว", "40บาท"),
+    foodMenu("ต้มยำกุ้ง", "120บาท"),
+    foodMenu("ส้มตำไทย", "50บาท"),
+    foodMenu("ผัดไทยกุ้งสด", "90บาท"),
+    foodMenu("ข้าวมันไก่", "60บาท"),
+    foodMenu("แกงเขียวหวานไก่", "100บาท"),
+    foodMenu("พิซซ่าฮาวายเอี้ยน", "250บาท"),
+    foodMenu("สปาเกตตีคาโบนาร่า", "180บาท"),
+    foodMenu("แฮมเบอร์เกอร์", "120บาท"),
+    foodMenu("ซูชิแซลมอน", "150บาท"),
+    foodMenu("ราเมงญี่ปุ่น", "160บาท"),
+    foodMenu("ไก่ทอดเกาหลี", "130บาท"),
+    foodMenu("สเต๊กเนื้อ", "290บาท"),
+  ];
 
   void _incrementCounter() {
   }
@@ -66,10 +66,8 @@ List<foodMenu> menu = [
   @override
   Widget build(BuildContext context) {
 
-    // คำนวณจำนวนเมนูทั้งหมด
     int totalMenu = menu.length;
 
-    // คำนวณราคารวมทุกเมนู
     int totalPrice = menu.fold(0, (sum, food) {
       return sum + int.parse(
         food.price.replaceAll("บาท", "").trim()
@@ -85,7 +83,6 @@ List<foodMenu> menu = [
       body: Column(
         children: [
 
-          // แสดงจำนวนเมนูและราคารวม
           Text(
             "ร้านนี้ มี $totalMenu เมนู, รวมราคาทุกเมนู เท่ากับ $totalPrice บาท",
             style: TextStyle(
