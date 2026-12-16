@@ -34,7 +34,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-
   List<foodMenu> menu = [
     foodMenu("กะเพราไก่", "50บาท"),
     foodMenu("กะเพราเป็ด", "150บาท"),
@@ -60,12 +59,10 @@ class _MyHomePageState extends State<MyHomePage> {
     foodMenu("สเต๊กเนื้อ", "290บาท"),
   ];
 
-  void _incrementCounter() {
-  }
+  void _incrementCounter() {}
 
   @override
   Widget build(BuildContext context) {
-
     int totalMenu = menu.length;
 
     int totalPrice = menu.fold(0, (sum, food) {
@@ -79,10 +76,8 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
       ),
-
       body: Column(
         children: [
-
           Text(
             "ร้านนี้ มี $totalMenu เมนู, รวมราคาทุกเมนู เท่ากับ $totalPrice บาท",
             style: TextStyle(
@@ -90,22 +85,18 @@ class _MyHomePageState extends State<MyHomePage> {
               color: const Color.fromARGB(255, 0, 113, 206),
             ),
           ),
-
           Expanded(
             child: ListView.builder(
               itemCount: menu.length,
               itemBuilder: (BuildContext context, int index) {
-
                 foodMenu food = menu[index];
 
                 return ListTile(
                   leading: Icon(Icons.add_shopping_cart_sharp),
-
                   title: Text(
                     "เมนูที่ ${index + 1}",
                     style: TextStyle(fontSize: 35),
                   ),
-
                   subtitle: Text(
                     food.name + " ราคา " + food.price,
                     style: TextStyle(
@@ -119,7 +110,6 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
         ],
       ),
-
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
         tooltip: 'Increment',
